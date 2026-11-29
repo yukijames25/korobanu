@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>korobanu hero</title>
+<!-- Source of assets/hero.png. Render: msedge --headless=new --hide-scrollbars --screenshot=hero.png --window-size=1280,640 --force-device-scale-factor=2 hero.html -->
+<!-- Numbers: 35.373 / 35.392 deg are the forward tip-over angle of examples/my_robot.yaml (README sample output).
+     0.11 deg, 6/6 and 3/3 are from docs/EVALUATION.md. -->
+<style>
+  :root { --paper:#fbfaf6; --ink:#1d2327; --sub:#5f6a70; --line:#dcd8ce; --accent:#c8501e; --mark:#fbe9df; --ok:#2f8f6b; }
+  html, body { margin:0; width:1280px; height:640px; background:var(--paper); overflow:hidden; font-family:"Noto Sans JP","Yu Gothic",sans-serif; color:var(--ink); }
+  .left { position:absolute; left:72px; top:64px; width:560px; }
+  .word { font-size:98px; font-weight:900; letter-spacing:-0.03em; line-height:1; white-space:nowrap; }
+  .word .m { color:var(--accent); }
+  .kana { margin-top:14px; font-size:19px; font-weight:700; color:var(--sub); letter-spacing:0.06em; }
+  .kana b { color:var(--accent); font-weight:900; }
+  .tag { margin-top:26px; font-size:37px; font-weight:900; line-height:1.38; white-space:nowrap; }
+  .sub { margin-top:16px; font-size:19px; color:var(--sub); line-height:1.6; white-space:nowrap; }
+  .stats { position:absolute; left:72px; top:462px; display:flex; gap:13px; }
+  .stat { width:178px; box-sizing:border-box; background:#fff; border:2px solid var(--ink); border-radius:12px; padding:12px 14px 13px; box-shadow:5px 5px 0 var(--line); }
+  .stat .n { font-size:36px; font-weight:900; line-height:1.1; letter-spacing:-0.01em; }
+  .stat .l { margin-top:6px; font-size:13px; font-weight:700; color:var(--sub); line-height:1.45; white-space:nowrap; }
+  .card { position:absolute; right:64px; top:60px; width:548px; height:500px; box-sizing:border-box; background:#fff; border:3px solid var(--ink); border-radius:16px; box-shadow:10px 10px 0 var(--line); padding:20px 24px; }
+  .card h3 { margin:0; font-size:18px; color:var(--sub); font-weight:700; }
+  svg { position:absolute; left:0; top:44px; }
+  svg text { font-family:"Noto Sans JP","Yu Gothic",sans-serif; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <div class="word">koro<span class="m">banu</span></div>
+    <div class="kana"><b>転ばぬ</b>先の杖　MuJoCo の検算ツール</div>
+    <div class="tag">シミュレーションの数値を、<br>信じる前に検算する。</div>
+    <div class="sub">ロボット設計の試験結果を、解析解と 1 つずつ並べて確かめる。<br>CLI と Claude Code スキル。</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n">0.11°</div><div class="l">転倒角の最大誤差<br>96 角度・合格ライン 1°</div></div>
+    <div class="stat"><div class="n">6/6</div><div class="l">仕込んだ不具合を<br>すべて検出</div></div>
+    <div class="stat"><div class="n">3/3</div><div class="l">Claude Code への依頼<br>正解表どおりに回答</div></div>
+  </div>
+
+  <div class="card">
+    <h3>チルトテーブル試験　前方への転倒角</h3>
+    <svg width="542" height="450" viewBox="0 0 542 450">
+      <g transform="translate(0,-44)">
+      <!-- floor -->
+      <line x1="28" y1="372" x2="514" y2="372" stroke="#1d2327" stroke-width="3" stroke-linecap="round"/>
+      <g stroke="#dcd8ce" stroke-width="2">
+        <line x1="40" y1="374" x2="30" y2="386"/><line x1="64" y1="374" x2="54" y2="386"/><line x1="88" y1="374" x2="78" y2="386"/>
+        <line x1="112" y1="374" x2="102" y2="386"/><line x1="136" y1="374" x2="126" y2="386"/><line x1="160" y1="374" x2="150" y2="386"/>
+      </g>
+      <!-- angle arc at the hinge (hinge at 62,372; table at 35.4 deg) -->
+      <path d="M 166 372 A 104 104 0 0 0 146.8 311.8" fill="none" stroke="#c8501e" stroke-width="3"/>
+      <text x="126" y="352" font-size="22" font-weight="900" fill="#c8501e">θ</text>
+      <!-- gravity line through the centre of mass: it passes the front wheel contact at tip-over -->
+      <line x1="184.5" y1="210" x2="184.5" y2="372" stroke="#5f6a70" stroke-width="2" stroke-dasharray="6 6"/>
+      <!-- tilted table + robot, drawn in the table frame -->
+      <g transform="translate(62,372) rotate(-35.4)">
+        <rect x="0" y="0" width="440" height="9" rx="2" fill="#1d2327"/>
+        <!-- chassis -->
+        <rect x="132" y="-56" width="176" height="30" rx="6" fill="#fff" stroke="#1d2327" stroke-width="3"/>
+        <rect x="236" y="-74" width="52" height="18" rx="3" fill="#dcd8ce" stroke="#1d2327" stroke-width="3"/>
+        <!-- arm, pointing downhill -->
+        <g stroke="#1d2327" stroke-width="9" stroke-linecap="round" fill="none">
+          <line x1="176" y1="-56" x2="150" y2="-122"/>
+          <line x1="150" y1="-122" x2="88" y2="-136"/>
+        </g>
+        <circle cx="176" cy="-56" r="7" fill="#fff" stroke="#1d2327" stroke-width="3"/>
+        <circle cx="150" cy="-122" r="7" fill="#fff" stroke="#1d2327" stroke-width="3"/>
+        <rect x="62" y="-150" width="28" height="28" rx="4" fill="#fbe9df" stroke="#c8501e" stroke-width="3"/>
+        <!-- wheels -->
+        <circle cx="150" cy="-17" r="17" fill="#1d2327"/><circle cx="150" cy="-17" r="5" fill="#fff"/>
+        <circle cx="290" cy="-17" r="17" fill="#1d2327"/><circle cx="290" cy="-17" r="5" fill="#fff"/>
+        <!-- h and d -->
+        <line x1="200" y1="-70" x2="200" y2="0" stroke="#c8501e" stroke-width="2.5"/>
+        <line x1="150" y1="22" x2="200" y2="22" stroke="#c8501e" stroke-width="2.5"/>
+        <line x1="150" y1="15" x2="150" y2="29" stroke="#c8501e" stroke-width="2.5"/>
+        <line x1="200" y1="15" x2="200" y2="29" stroke="#c8501e" stroke-width="2.5"/>
+        <!-- centre of mass -->
+        <circle cx="200" cy="-70" r="9" fill="#fff" stroke="#c8501e" stroke-width="3"/>
+        <path d="M200 -79 A9 9 0 0 1 209 -70 L200 -70 Z M200 -61 A9 9 0 0 1 191 -70 L200 -70 Z" fill="#c8501e"/>
+      </g>
+      <circle cx="62" cy="372" r="8" fill="#fff" stroke="#1d2327" stroke-width="3"/>
+      <!-- labels in screen frame -->
+      <text x="209" y="228" font-size="17" font-weight="900" fill="#c8501e">h</text>
+      <text x="216" y="316" font-size="17" font-weight="900" fill="#c8501e">d</text>
+      <text x="184.5" y="180" font-size="14" font-weight="700" fill="#5f6a70" text-anchor="middle">重心</text>
+      <!-- readout -->
+      <g>
+        <text x="300" y="296" font-size="15" font-weight="700" fill="#5f6a70">解析解 atan(d/h)</text>
+        <text x="514" y="297" font-size="24" font-weight="900" fill="#1d2327" text-anchor="end">35.37°</text>
+        <text x="300" y="328" font-size="15" font-weight="700" fill="#5f6a70">MuJoCo の試験</text>
+        <text x="514" y="329" font-size="24" font-weight="900" fill="#c8501e" text-anchor="end">35.39°</text>
+        <line x1="300" y1="340" x2="514" y2="340" stroke="#dcd8ce" stroke-width="2"/>
+        <text x="300" y="362" font-size="15" font-weight="800" fill="#2f8f6b">差 0.02°（許容 1°）</text>
+      </g>
+      </g>
+      <text x="28" y="382" font-size="15.5" font-weight="700" fill="#5f6a70">重心の真下が車輪の接地点を越えると、ロボットは倒れる。</text>
+      <text x="28" y="408" font-size="15.5" font-weight="700" fill="#5f6a70">その角度を式と試験の両方で求め、差を許容値と比べる。</text>
+    </svg>
+  </div>
+</body>
+</html>
