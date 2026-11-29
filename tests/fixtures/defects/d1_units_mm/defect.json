@@ -1,0 +1,6 @@
+{
+ "id": "d1_units_mm",
+ "description": "Tray STL exported in millimetres, referenced without scale=\"0.001\"",
+ "expect_code": "UNITS_SCALE",
+ "base_variant": "v15"
+}

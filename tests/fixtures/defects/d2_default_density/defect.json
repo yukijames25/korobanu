@@ -1,0 +1,6 @@
+{
+ "id": "d2_default_density",
+ "description": "Battery geom lost its mass attribute -> MuJoCo default density 1000 kg/m^3",
+ "expect_code": "DEFAULT_DENSITY",
+ "base_variant": "v15"
+}

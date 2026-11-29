@@ -1,0 +1,6 @@
+{
+ "id": "d5_wrong_axis",
+ "description": "Shoulder hinge axis set to z (yaw) instead of -y (pitch)",
+ "expect_code": "JOINT_AXIS_MISMATCH",
+ "base_variant": "v15"
+}

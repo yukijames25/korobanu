@@ -1,0 +1,6 @@
+{
+ "id": "d4_initial_overlap",
+ "description": "'stow' keyframe folds the elbow so the payload sits inside the tray",
+ "expect_code": "INITIAL_PENETRATION",
+ "base_variant": "v15"
+}

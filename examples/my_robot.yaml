@@ -1,0 +1,33 @@
+# Example design spec. Lengths in mm, masses in kg, angles in deg.
+# Any key you leave out falls back to the default in src/mjcheck/spec.py.
+name: my_robot
+chassis:
+  size_mm: [240, 160, 60]     # open-top tray: length, width, height
+  wall_mm: 4
+  floor_mm: 4
+  clearance_mm: 30            # tray bottom above the ground
+  mass_kg: 1.2
+battery:
+  size_mm: [90, 60, 30]
+  pos_mm: [-30, 0, null]      # null z = resting on the tray floor
+  mass_kg: 0.6
+wheels:
+  radius_mm: 35
+  mass_kg: 0.12
+  wheelbase_mm: 200
+  track_mm: 240
+arm:
+  mount_mm: [60, 0]
+  post_height_mm: 30
+  links_mm: [160, 140]
+  link_mass_kg: [0.20, 0.14]
+  payload_kg: 0.3
+  pose_deg: [0, 0]            # test pose: straight out in front (worst case for tipping)
+tests:
+  brake_speed_mps: 0.5
+  estop_torque_nm: 0.15       # per-wheel brake torque limit
+requirements:
+  min_tip_deg: 20
+  min_reach_mm: 200
+  max_shoulder_torque_nm: 1.2
+  no_lift_on_estop: true

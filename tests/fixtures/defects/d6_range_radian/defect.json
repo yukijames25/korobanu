@@ -1,0 +1,6 @@
+{
+ "id": "d6_range_radian",
+ "description": "compiler angle=\"radian\" while joint ranges are written in degrees",
+ "expect_code": "JOINT_RANGE_UNITS",
+ "base_variant": "v15"
+}
