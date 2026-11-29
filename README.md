@@ -37,6 +37,7 @@ AI に MuJoCo でロボットを設計・改造してもらうと、それらし
 | クリーンな 24 案での誤検出 | 0 | **0** |
 | 24 案の生成 + 試験 + 監査 | < 60 s | **約 22 s**（ノート PC、シングルプロセス） |
 | 再現性 | 2 回で同一 | ビット単位で一致 |
+| Claude Code に普通の言葉で 3 つ依頼（スキル経由） | 正解表どおり | **3/3**（1 回目は改善案に未確認の数値が混ざったため、スキルの規則を直して測り直し） |
 
 途中で見つかったことの例: MuJoCo の既定の摩擦モデル（pyramidal cone）のままだと、傾斜中に荷重の軽い車輪がクリープしてロボットがヨー回転し、横方向の転倒角が 1.5〜1.8° 大きく出ていました。これを解析解と比べて発見し、elliptic cone と `impratio` で解消しています。**「シミュレーションの数値をそのまま信じない」ことの実例**です。
 
@@ -82,6 +83,7 @@ pytest -q
 src/mjcheck/   spec.py  analytic.py  generate.py  simtests.py  audit.py  verify.py  report.py  cli.py
 tests/         reference_calc.py（mjcheck を使わない独立の解答キー計算）  answer_keys.json
                fixtures/defects/（仕込んだ不具合 6 種）  make_fixtures.py  run_eval.py  test_quick.py
+               standin/answer_key.md（Claude Code に頼む代役テストの正解表）
 examples/      my_robot.yaml  variants/（24 案）
 docs/          EVALUATION.md  report.html  eval_results.json
 ```

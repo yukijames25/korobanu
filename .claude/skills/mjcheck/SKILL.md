@@ -33,6 +33,7 @@ Run commands from the repository root with the project venv (`.venv/Scripts/pyth
   - `JOINT_RANGE_UNITS`: fix the compiler `angle` or the range values.
   - `JOINT_AXIS_MISMATCH`: fix the axis sign or direction.
 - Do not loosen tolerances to make a check pass. If something fails, report it.
+- **Check every number you propose as a fix.** If you suggest a new payload, link length, motor size or battery position, write that change into a copy of the spec and run `mjcheck test` on it before you state the result. Report the verified value, e.g. "payload 0.20 kg → shoulder 1.201 N·m (checked)". Do not give numbers from mental arithmetic. If you have not run the check, label the number as an unchecked estimate.
 
 ## Example requests → commands
 
