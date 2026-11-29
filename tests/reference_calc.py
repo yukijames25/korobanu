@@ -1,8 +1,8 @@
 """Independent closed-form answer keys.
 
-Deliberately does NOT import mjcheck: it reads the resolved spec YAML and
+Deliberately does NOT import korobanu: it reads the resolved spec YAML and
 recomputes every answer from scratch with plain math, so a bug in
-mjcheck.analytic cannot silently agree with itself.
+korobanu.analytic cannot silently agree with itself.
 
 Frame: origin on the ground under the tray's box centre, x forward, z up.
 """

@@ -45,7 +45,7 @@ def tray_triangles(L, W, H, wall, floor) -> np.ndarray:
 
 def write_stl(path: Path, tris: np.ndarray) -> None:
     with open(path, "wb") as f:
-        f.write(b"mjcheck tray".ljust(80, b" "))
+        f.write(b"korobanu tray".ljust(80, b" "))
         f.write(struct.pack("<I", len(tris)))
         for t in tris:
             n = np.cross(t[1] - t[0], t[2] - t[0])

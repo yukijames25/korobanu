@@ -6,8 +6,8 @@ from pathlib import Path
 import pytest
 
 import reference_calc
-from mjcheck import analytic, audit, cli, generate, simtests, variants
-from mjcheck.spec import SpecError, load_spec
+from korobanu import analytic, audit, cli, generate, simtests, variants
+from korobanu.spec import SpecError, load_spec
 
 HERE = Path(__file__).resolve().parent
 VARIANTS = HERE.parent / "examples" / "variants"

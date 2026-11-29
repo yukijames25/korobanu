@@ -56,8 +56,8 @@ def main():
     ap.add_argument("--make-keys", action="store_true")
     args = ap.parse_args()
 
-    from mjcheck import analytic, cli, variants
-    from mjcheck.spec import load_spec
+    from korobanu import analytic, cli, variants
+    from korobanu.spec import load_spec
 
     if args.make_keys:
         variants.write_variants(VARIANTS)

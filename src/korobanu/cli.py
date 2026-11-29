@@ -1,10 +1,10 @@
-"""mjcheck command line.
+"""korobanu command line.
 
-  mjcheck gen SPEC -o DIR              spec -> model.xml + tray.stl
-  mjcheck variants -o DIR              write the 24 stand-in design specs
-  mjcheck test SPEC [--model XML]      run the MuJoCo tests, compare with closed-form answers
-  mjcheck audit XML [--spec SPEC]      static audit for CAD-export pitfalls
-  mjcheck sweep SPEC... -o DIR         gen + test + audit many specs, write report.html/json
+  korobanu gen SPEC -o DIR              spec -> model.xml + tray.stl
+  korobanu variants -o DIR              write the 24 stand-in design specs
+  korobanu test SPEC [--model XML]      run the MuJoCo tests, compare with closed-form answers
+  korobanu audit XML [--spec SPEC]      static audit for CAD-export pitfalls
+  korobanu sweep SPEC... -o DIR         gen + test + audit many specs, write report.html/json
 """
 from __future__ import annotations
 
@@ -90,14 +90,14 @@ def sweep(spec_paths, out_dir, fixtures=None, quiet=False):
     defects = None
     if fixtures:
         defects = [check_fixture(d) for d in sorted(Path(fixtures).iterdir()) if (d / "defect.json").exists()]
-    meta = {"mujoco": mujoco.__version__, "mjcheck": __version__, "seconds": sweep_s, "n": len(results)}
+    meta = {"mujoco": mujoco.__version__, "korobanu": __version__, "seconds": sweep_s, "n": len(results)}
     html = report.write(out, results, defects, meta)
     return results, defects, meta, html
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="mjcheck", description="Verify MuJoCo robot designs against closed-form answers.")
-    ap.add_argument("--version", action="version", version=f"mjcheck {__version__} (MuJoCo {mujoco.__version__})")
+    ap = argparse.ArgumentParser(prog="korobanu", description="Verify MuJoCo robot designs against closed-form answers.")
+    ap.add_argument("--version", action="version", version=f"korobanu {__version__} (MuJoCo {mujoco.__version__})")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     g = sub.add_parser("gen", help="generate MJCF + STL from a spec")

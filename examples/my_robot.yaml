@@ -1,5 +1,5 @@
 # Example design spec. Lengths in mm, masses in kg, angles in deg.
-# Any key you leave out falls back to the default in src/mjcheck/spec.py.
+# Any key you leave out falls back to the default in src/korobanu/spec.py.
 name: my_robot
 chassis:
   size_mm: [240, 160, 60]     # open-top tray: length, width, height

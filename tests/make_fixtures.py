@@ -14,8 +14,8 @@ import shutil
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from mjcheck import generate, variants
-from mjcheck.spec import dump_spec
+from korobanu import generate, variants
+from korobanu.spec import dump_spec
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "fixtures" / "defects"

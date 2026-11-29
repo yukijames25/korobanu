@@ -180,8 +180,8 @@ def render_html(results, defects=None, meta=None) -> str:
                                        f"{meta.get('seconds', 0):.1f} s total" if meta.get("seconds") else ""] if x)
     parts = [
         f"<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
-        f"<title>mjcheck report</title><style>{CSS}</style></head><body><main>",
-        "<h1>mjcheck — design verification report</h1>",
+        f"<title>korobanu report</title><style>{CSS}</style></head><body><main>",
+        "<h1>korobanu — design verification report</h1>",
         f"<p class='sub'>{sub}</p>",
         f"<div class='tiles'>{tiles_html}</div>",
         "<h2>1. Simulation vs closed-form answer</h2>",
